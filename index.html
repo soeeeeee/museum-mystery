@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收藏馆怪谈夜 · 鸣山市 404 号</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f11;color:#efe9dd;font:16px/1.7 system-ui,sans-serif;color-scheme:dark}main{max-width:980px;margin:auto;padding:5vh 5vw}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid #463b39;font:13px monospace;letter-spacing:2px;color:#ccad91}section{margin:24px 0}#lobby{display:grid;grid-template-columns:42% 1fr;gap:6%;align-items:center}.art{height:min(68vh,590px);background:linear-gradient(transparent 65%,#100f11),url(/art) center 26%/cover;filter:sepia(.2)}h1,h2{font-family:Songti SC,serif;letter-spacing:.06em;line-height:1.25}h1{font-size:clamp(32px,4vw,48px);margin:14px 0}small,label,p{color:#bdb2ab;font-size:14px}b{color:#ff7767}button,input,textarea,select{font:inherit;border:1px solid #514643;border-radius:6px;padding:11px 14px;background:#211e20;color:inherit;min-width:0}button{cursor:pointer}button:hover,select:focus,input:focus{border-color:#e87966}.red{background:#a82d29;border-color:#bc4038;color:white;width:100%;font-weight:600;letter-spacing:2px}input,textarea,select{width:100%}button{white-space:nowrap}button:disabled{opacity:.4}details{margin:14px 0;color:#b9aaa0;font-size:14px}summary{cursor:pointer}article{padding:20px;background:#1a181b;border:1px solid #393336;border-radius:10px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{text-align:left;white-space:normal}.grid small{display:block;color:#ce9b87}#log{max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}dialog{border:none;background:#100f11;color:inherit;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0}dialog[open]{display:flex;flex-direction:column}dialog .row{padding:8px;gap:5px}#sheet{overflow:auto;flex:1}img{display:block;margin:auto;width:min(100%,74dvh);cursor:zoom-in}#sheet.zoom img{width:1500px;cursor:zoom-out}[hidden]{display:none!important}body:has(dialog[open]){overflow:hidden}#net{color:#ff8974}progress{width:100%;accent-color:#c8463c;height:6px}#people{white-space:pre-line}#sign{margin-bottom:12px}
+@media(max-width:680px){#lobby{display:block}.art{height:25vh;background-position:center 31%;margin-bottom:12px}main{padding:20px 4vw}button{padding:11px}article{padding:14px}.grid{grid-template-columns:1fr 1fr}.grid button{font-size:14px}dialog .row{font-size:14px}}
+.art{border:1px solid #612d2b;border-radius:4px;box-shadow:0 0 80px #921c252b;animation:admit .9s ease-out both}#lobby>div+div,#room:not([hidden]){animation:admit .55s ease-out both}@keyframes admit{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.roles button{white-space:normal;text-align:left}.roles button[aria-pressed=true]{border-color:#ff7767;background:#492425}.roles small{display:block}.grid button{border-left:3px solid #b06b4e}.grid button.private{border-left-color:#e05a58}.grid button.locked{border-left-color:#555;cursor:default}.question{display:block;margin:10px 0}.question textarea{display:block;margin-top:5px}.muted{color:#c3a69a}#review{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main><header><span>怪谈旅行团 / 404</span><span id="net">双人推理</span></header>
+<section id="lobby"><div class="art"></div><div><small>鸣山市 · 夜间参观券　 /　 2.5–3.5 小时</small><h1>收藏馆怪谈夜</h1>
+<p>穿过一片茂密的丛林，一只红色的兔子向你跳来。它停在你面前，开口说：</p><b>“ …… ”</b>　它会对你说什么？
+<details><summary>想好后，展开选角提示</summary>如果你想的是“兔子怎么会说话，这里一定有问题”，请选择导游；其他答案请选择游客。两人各选一个角色。</details>
+<div class="roles" aria-label="角色"><button type="button" id="guide" onclick="choose(0)">导游<small>带领参观 · 工作机密</small></button><button type="button" id="visitor" onclick="choose(1)">游客<small>探索展馆 · 私人线索</small></button></div>
+<details><summary>开房口令（如有）</summary><input type="password" id="invite"></details>
+<button class="red" onclick="enter('create')">创建双人房间 →</button><p class="row"><input id="code" placeholder="输入 8 位房间码" maxlength="8"><button onclick="enter('join')">加入房间</button></p><details><summary>换设备 / 网址变了？</summary><input id="recovery" type="password" placeholder="粘贴自己的续玩凭证"><button onclick="resume()">恢复身份</button></details></div></section>
+<section id="room" hidden><div class="row"><b id="number"></b><button onclick="share()">复制邀请链接</button><button onclick="location.href='/'">大厅</button></div><p id="people"></p><progress max="10" id="progress"></progress>
+<h2 id="title"></h2><p id="hint"></p><div id="books" class="grid"></div>
+<article id="puzzle" hidden><form id="answerForm"><b>本幕推理</b><p class="muted">双方分别提交。答案不会自动判分，复盘时一起对照真相。</p><div id="questions"></div><button id="submitAnswer">保存推理答案</button><small id="answerStatus" role="status"></small></form></article>
+<article id="confirm"><input id="sign" placeholder="读完声明后，请署名（可用昵称）" maxlength="16"><button id="ready" class="red" onclick="act('ready',el('sign').value)"></button></article>
+<article id="review" hidden></article><details><summary>自动存档 / 续玩</summary>房间、聊天和已提交答案自动保存在房主电脑。换网址前请各自保存续玩凭证。<br><button onclick="prompt('续玩凭证与玩家身份绑定，请勿发给别人。',state.code+':'+state.token)">显示我的续玩凭证</button></details>
+<article>双人讨论 <small> · 双方可见，保留最近 100 条</small><div id="log"></div><form class="row" onsubmit="event.preventDefault();act('chat',el('msg').value)"><input id="msg" placeholder="分享推理或线索…" maxlength="500" required><button>发送</button></form></article>
+<label>个人笔记 · 只保存在本机<textarea rows="5" id="notes" placeholder="记录疑点、时间线和每幕答案…"></textarea></label></section></main>
+<dialog id="reader"><div class="row"><span id="booktitle"></span><button onclick="el('reader').close()">关闭 ✕</button></div><div id="sheet"><img id="scan" alt="原稿加载中，若失败请重新打开" onclick="el('sheet').classList.toggle('zoom')"></div><div class="row"><button id="prev" onclick="turn(-1)">上一页</button><span id="page"></span><button onclick="el('sheet').classList.toggle('zoom')">缩放</button><button id="next" onclick="turn(1)">下一页</button></div></dialog>
+<script>
+const el=id=>document.getElementById(id), roles=['导游','游客']
+const hints=['先读玩法说明，再共同阅读免责声明并分别签名。两人确认后开启剧本。','分别阅读自己的剧本，按台词对话，读完参观须知后停下。','阅读 1 号展厅，共看收藏册，再分别查阅私密资料并交流。第 7 页遇到 2 号展厅标题请停读。','从剧本第 7 页接着读，交流本厅线索并回答问题。第 8 页遇到 3 号展厅标题请停读。','从第 8 页的 3 号展厅开始，按各自任务交换信息，回答三个问题。','先读个人记忆，再共同查看探案手记，讨论三个怪谈的真相。','读完本幕剧本，再查看作家案卷。注意各自的保密任务。','阅读终幕及失踪案，讨论并回答四个问题。确认后揭晓结局。','一起阅读结局，交流仍未解开的疑点。确认后公开真相。','旅程结束。一起阅读真相手册与早见的信，回看所有已解锁资料。']
+let state,busy=false,book,page,selectedRole=0
+const params=new URLSearchParams(location.search)
+el('code').value=params.get('room')||''
+choose(params.get('role')==='1'?1:0)
+function choose(role){selectedRole=role;el('guide').setAttribute('aria-pressed',role===0);el('visitor').setAttribute('aria-pressed',role===1)}
+function resume(){
+  const match=el('recovery').value.trim().match(/^([A-F0-9]{8}):([a-f0-9-]{36})$/)
+  if(!match)return alert('续玩凭证格式不正确')
+  el('code').value=match[1];el('recovery').value='';act('sync','',null,match[2])
+}
+el('answerForm').onsubmit=event=>{event.preventDefault();act('answer','',Array.from(el('questions').querySelectorAll('textarea'),field=>field.value))}
+function enter(action){act(action)}
+async function act(action,text='',answers,credential){
+  if(busy){if(action!=='sync')el('net').textContent='同步中，请稍后重试';return}
+  busy=true
+  const code=state?.code||el('code').value.trim().toUpperCase()
+  try{
+    const response=await fetch('/api',{method:'POST',headers:{Authorization:credential||localStorage.getItem('key'+code)||''},body:JSON.stringify({code,action,text,answers,role:selectedRole,invite:el('invite').value,step:state?.step}),signal:AbortSignal.timeout(10000)})
+    const result=await response.json()
+    if(result.error){if(result.expired){localStorage.removeItem('key'+code);state=null;el('room').hidden=true;el('lobby').hidden=false}return alert(result.error)}
+    if(action==='chat')el('msg').value=''
+    const changed=state?.step!==result.step
+    state=result
+    localStorage.setItem('key'+state.code,state.token)
+    render(changed)
+  }catch(error){el('net').textContent='连接失败 · '+(state?'自动重连中':'请重试');console.error(error)}finally{busy=false}
+}
+function render(changed){
+  const {code,players,role,step,books,messages}=state
+  el('net').textContent='我的身份 · '+roles[role]
+  el('people').textContent=roles.map((name,index)=>{
+    const person=players[index]
+    return name+'　'+(!person?'等待加入':`${person.name||'未签名'} · ${person.online?'在线':'离线'} ${person.ready?'✓ 已确认':''}`)
+  }).join('\n')
+  const log=el('log'),content=messages.map(item=>roles[item.role]+'：'+item.text).join('\n')
+  if(log.textContent!==content){log.textContent=content;log.scrollTop=log.scrollHeight}
+  el('ready').textContent=players[role].ready?'等待同伴 · 点击撤回':step===0?'签名并准备入馆':step===8?'确认查看真相':step===7?'确认揭晓结局':'已完成本幕 · 确认继续'
+  el('sign').hidden=step!==0||players[role].ready
+  el('ready').disabled=!!state.questions.length&&!state.answers.length
+  el('submitAnswer').disabled=players[role].ready
+  el('answerStatus').textContent=state.answers.length?' · 已存档，可在确认前修改':' · 尚未提交'
+  if(!changed)return
+  history.replaceState(null,'','?room='+code)
+  el('lobby').hidden=true;el('room').hidden=false;el('number').textContent=code
+  el('notes').value=localStorage.getItem('notes'+code+role)||''
+  el('notes').oninput=()=>localStorage.setItem('notes'+code+role,el('notes').value)
+  el('progress').value=step+1;el('title').textContent=state.title;el('hint').textContent=hints[step].replace(/第 7 页遇到.*?停读。|第 8 页遇到.*?停读。/,'下一厅内容暂不显示。').replace('从第 8 页的 3 号展厅开始','从剧本的 3 号展厅开始')
+  el('confirm').hidden=step===9
+  el('puzzle').hidden=!state.questions.length
+  el('questions').replaceChildren(...state.questions.map((question,index)=>{
+    const label=document.createElement('label'),field=document.createElement('textarea')
+    label.className='question';label.textContent=(index+1)+' · '+question
+    field.required=true;field.maxLength=500;field.rows=2;field.value=state.answers[index]||'';label.append(field);return label
+  }))
+  el('review').hidden=step!==9
+  el('review').textContent=step===9?'双人推理记录\n\n'+state.review.map(group=>group.title+'\n'+group.questions.map((question,index)=>question+'\n'+roles.map((name,seat)=>name+'：'+(group.answers[seat]?.[index]||'—')).join('\n')).join('\n\n')).join('\n\n'):''
+  el('books').replaceChildren(...(step?[...books.slice(2,3),...books.slice(3).reverse(),...books.slice(0,2)]:books).map(item=>{
+    const button=document.createElement('button')
+    button.textContent=item.title
+    button.className=[1,2,3,9].includes(item.id)?'private':''
+    const tag=document.createElement('small')
+    tag.textContent=([1,2,3,9].includes(item.id)?'私密':'共阅')+' · '+item.start+'–'+item.end+' 页'
+    button.append(tag);button.onclick=()=>{book=item;page=item.start;turn(0);el('reader').showModal()};return button
+  }))
+  for(const [threshold,label] of [[8,'雾散时分'],[9,'真相复盘']])if(step<threshold){
+    const card=document.createElement('button');card.disabled=true;card.className='locked';card.textContent='未解锁 · '+label;el('books').append(card)
+  }
+  if(el('reader').open)el('reader').close()
+  if(step)window.scrollTo(0,0)
+}
+function turn(delta){
+  page+=delta
+  el('booktitle').textContent=book.title
+  el('page').textContent=page+' / '+book.end
+  el('prev').disabled=page===1;el('next').disabled=page===book.end
+  el('sheet').classList.remove('zoom');el('sheet').scrollTo(0,0)
+  el('scan').src=`/page?code=${state.code}&id=${book.id}&p=${page}`
+}
+async function share(){
+  const link=location.origin+'/?room='+state.code+'&role='+(1-state.role)
+  try{await navigator.clipboard.writeText(link);alert('邀请链接已复制，发送给同伴即可。')}catch{prompt('复制邀请链接',link)}
+}
+if(el('code').value&&localStorage.getItem('key'+el('code').value))act('sync')
+setInterval(()=>{if(state&&!document.hidden)act('sync')},2500)
+</script></html>
